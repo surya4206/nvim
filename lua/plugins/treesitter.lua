@@ -1,7 +1,6 @@
 return { -- Highlight, edit, and navigate code
   'nvim-treesitter/nvim-treesitter',
   build = ':TSUpdate',
-  main = 'nvim-treesitter.configs', -- Sets main module to use for opts
   -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
   opts = {
     ensure_installed = {
@@ -11,7 +10,6 @@ return { -- Highlight, edit, and navigate code
       'typescript',
       'vimdoc',
       'vim',
-      'regex',
       'terraform',
       'sql',
       'dockerfile',
@@ -20,33 +18,49 @@ return { -- Highlight, edit, and navigate code
       'java',
       'groovy',
       'go',
-      'gitignore',
       'graphql',
       'yaml',
       'make',
       'cmake',
       'markdown',
-      'markdown_inline',
       'bash',
       'tsx',
       'css',
       'html',
     },
-    -- Autoinstall languages that are not installed
-    auto_install = true,
     highlight = {
       enable = true,
-      -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-      --  If you are experiencing weird indenting issues, add the language to
-      --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-      additional_vim_regex_highlighting = { 'ruby' },
     },
     indent = { enable = true, disable = { 'ruby' } },
   },
-  -- There are additional nvim-treesitter modules that you can use to interact
-  -- with nvim-treesitter. You should go explore a few and see what interests you:
-  --
-  --    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
-  --    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
-  --    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+
+  config = function(_, opts)
+    local ts = require 'nvim-treesitter'
+
+    -- 1. Install Parsers
+    -- Remove problematic parsers: 'regex', 'gitignore', 'markdown_inline'
+    ts.install(opts.ensure_installed, { sync = true })
+
+    -- 2. Set up autocmds to enable features per file type.
+    vim.api.nvim_create_autocmd('FileType', {
+      callback = function(event)
+        local buf = event.buf
+        local ft = event.match
+
+        -- Enable Treesitter highlighting
+        if opts.highlight.enable then
+          -- SIMPLIFIED: Just start treesitter without checking parser state
+          pcall(vim.treesitter.start, buf, ft)
+        end
+
+        -- Configure Treesitter-based indentation
+        if opts.indent.enable then
+          local indent_disabled = vim.tbl_contains(opts.indent.disable or {}, ft)
+          if not indent_disabled then
+            vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
+        end
+      end,
+    })
+  end,
 }

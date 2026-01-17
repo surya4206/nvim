@@ -142,7 +142,7 @@ return {
               yapf = { enabled = false },
               mccabe = { enabled = false },
               pylsp_mypy = { enabled = false },
-              pylsp_black = { enabled = false },
+              pylsp_black = { enabled = true },
               pylsp_isort = { enabled = false },
             },
           },
