@@ -1,28 +1,60 @@
 return {
-  'shaunsingh/nord.nvim',
+  'catppuccin/nvim',
+  name = 'catppuccin',
   lazy = false,
   priority = 1000,
   config = function()
-    -- Example config in lua
-    vim.g.nord_contrast = true
-    vim.g.nord_borders = false
-    vim.g.nord_disable_background = true
-    vim.g.nord_italic = false
-    vim.g.nord_uniform_diff_background = true
-    vim.g.nord_bold = false
+    local catppuccin = require 'catppuccin'
 
-    -- Load the colorscheme
-    require('nord').set()
-
-    -- Toggle background transparency
+    -- Initial state for transparency
     local bg_transparent = true
 
+    catppuccin.setup {
+      flavour = 'mocha', -- latte, frappe, macchiato, mocha
+      transparent_background = bg_transparent,
+      show_end_of_buffer = false, -- similar to nord_borders = false
+      term_colors = true,
+      styles = {
+        comments = {}, -- No italics
+        conditionals = {},
+        loops = {},
+        functions = {},
+        keywords = {},
+        strings = {},
+        variables = {},
+        numbers = {},
+        booleans = {},
+        properties = {},
+        types = {},
+        operators = {},
+      },
+      integrations = {
+        cmp = true,
+        gitsigns = true,
+        nvimtree = true,
+        treesitter = true,
+        notify = false,
+        mini = {
+          enabled = true,
+          indentscope_color = '',
+        },
+      },
+    }
+
+    -- Load the colorscheme
+    vim.cmd.colorscheme 'catppuccin-mocha'
+
+    -- Toggle background transparency function
     local toggle_transparency = function()
       bg_transparent = not bg_transparent
-      vim.g.nord_disable_background = bg_transparent
-      vim.cmd [[colorscheme nord]]
+      catppuccin.setup { transparent_background = bg_transparent }
+      vim.cmd.colorscheme 'catppuccin-mocha'
     end
 
-    vim.keymap.set('n', '<leader>bg', toggle_transparency, { noremap = true, silent = true })
+    vim.keymap.set('n', '<leader>bg', toggle_transparency, {
+      noremap = true,
+      silent = true,
+      desc = 'Toggle Background Transparency',
+    })
   end,
 }

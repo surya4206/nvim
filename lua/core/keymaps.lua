@@ -8,65 +8,71 @@ vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
 -- For conciseness
 local opts = { noremap = true, silent = true }
 
+-- Helper function to merge options and description
+local function map(mode, lhs, rhs, desc)
+  local final_opts = vim.tbl_extend('force', opts, { desc = desc or '' })
+  vim.keymap.set(mode, lhs, rhs, final_opts)
+end
+
 -- save file
-vim.keymap.set('n', '<C-s>', '<cmd> w <CR>', opts)
+map('n', '<C-s>', '<cmd> w <CR>')
 
 -- save file without auto-formatting
-vim.keymap.set('n', '<leader>sn', '<cmd>noautocmd w <CR>', opts)
+map('n', '<leader>sn', '<cmd>noautocmd w <CR>')
 
 -- quit file
-vim.keymap.set('n', '<C-q>', '<cmd> q <CR>', opts)
+map('n', '<C-q>', '<cmd> q <CR>')
 
 -- delete single character without copying into register
-vim.keymap.set('n', 'x', '"_x', opts)
+map('n', 'x', '"_x')
 
 -- Vertical scroll and center
-vim.keymap.set('n', '<C-d>', '<C-d>zz', opts)
-vim.keymap.set('n', '<C-u>', '<C-u>zz', opts)
+map('n', '<C-d>', '<C-d>zz')
+map('n', '<C-u>', '<C-u>zz')
 
 -- Find and center
-vim.keymap.set('n', 'n', 'nzzzv', opts)
-vim.keymap.set('n', 'N', 'Nzzzv', opts)
+map('n', 'n', 'nzzzv')
+map('n', 'N', 'Nzzzv')
 
 -- Resize with arrows
-vim.keymap.set('n', '<Up>', ':resize -2<CR>', opts)
-vim.keymap.set('n', '<Down>', ':resize +2<CR>', opts)
-vim.keymap.set('n', '<Left>', ':vertical resize -2<CR>', opts)
-vim.keymap.set('n', '<Right>', ':vertical resize +2<CR>', opts)
+map('n', '<Up>', ':resize -2<CR>')
+map('n', '<Down>', ':resize +2<CR>')
+map('n', '<Left>', ':vertical resize -2<CR>')
+map('n', '<Right>', ':vertical resize +2<CR>')
 
 -- Buffers
-vim.keymap.set('n', '<Tab>', ':bnext<CR>', opts)
-vim.keymap.set('n', '<S-Tab>', ':bprevious<CR>', opts)
-vim.keymap.set('n', '<leader>x', ':bdelete!<CR>', opts) -- close buffer
-vim.keymap.set('n', '<leader>b', '<cmd> enew <CR>', opts) -- new buffer
+map('n', '<Tab>', ':bnext<CR>')
+map('n', '<S-Tab>', ':bprevious<CR>')
+map('n', '<leader>bx', ':bdelete!<CR>', 'Close Buffer') -- close buffer
+map('n', '<leader>bn', '<cmd> enew <CR>', 'New Buffer') -- new buffer
 
 -- Window management
-vim.keymap.set('n', '<leader>v', '<C-w>v', opts) -- split window vertically
-vim.keymap.set('n', '<leader>h', '<C-w>s', opts) -- split window horizontally
-vim.keymap.set('n', '<leader>se', '<C-w>=', opts) -- make split windows equal width & height
-vim.keymap.set('n', '<leader>xs', ':close<CR>', opts) -- close current split window
+map('n', '<leader>wv', '<C-w>v', 'Split Window Vertically') -- split window vertically
+map('n', '<leader>wh', '<C-w>s', 'Split Window Horizontally') -- split window horizontally
+map('n', '<leader>we', '<C-w>=', 'Split Window Equal Dimension') -- make split windows equal width & height
+map('n', '<leader>wx', ':close<CR>', 'Close Current Window') -- close current split window
 
 -- Navigate between splits
-vim.keymap.set('n', '<C-k>', ':wincmd k<CR>', opts)
-vim.keymap.set('n', '<C-j>', ':wincmd j<CR>', opts)
-vim.keymap.set('n', '<C-h>', ':wincmd h<CR>', opts)
-vim.keymap.set('n', '<C-l>', ':wincmd l<CR>', opts)
+map('n', '<C-k>', ':wincmd k<CR>')
+map('n', '<C-j>', ':wincmd j<CR>')
+map('n', '<C-h>', ':wincmd h<CR>')
+map('n', '<C-l>', ':wincmd l<CR>')
 
 -- Tabs
-vim.keymap.set('n', '<leader>to', ':tabnew<CR>', opts) -- open new tab
-vim.keymap.set('n', '<leader>tx', ':tabclose<CR>', opts) -- close current tab
-vim.keymap.set('n', '<leader>tn', ':tabn<CR>', opts) --  go to next tab
-vim.keymap.set('n', '<leader>tp', ':tabp<CR>', opts) --  go to previous tab
+map('n', '<leader>to', ':tabnew<CR>') -- open new tab
+map('n', '<leader>tx', ':tabclose<CR>') -- close current tab
+map('n', '<leader>tn', ':tabn<CR>') --  go to next tab
+map('n', '<leader>tp', ':tabp<CR>') --  go to previous tab
 
 -- Toggle line wrapping
-vim.keymap.set('n', '<leader>lw', '<cmd>set wrap!<CR>', opts)
+map('n', '<leader>lw', '<cmd>set wrap!<CR>')
 
--- Stay in indent mode
-vim.keymap.set('v', '<', '<gv', opts)
-vim.keymap.set('v', '>', '>gv', opts)
+-- Stay in indent mod
+map('v', '<', '<gv')
+map('v', '>', '>gv')
 
 -- Keep last yanked when pasting
-vim.keymap.set('v', 'p', '"_dP', opts)
+map('v', 'p', '"_dP')
 
 -- Diagnostic keymaps
 vim.keymap.set('n', '[d', function()
@@ -77,5 +83,9 @@ vim.keymap.set('n', ']d', function()
   vim.diagnostic.jump { count = 1, float = true }
 end, { desc = 'Go to next diagnostic message' })
 
-vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, { desc = 'Open floating diagnostic message' })
-vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostics list' })
+map('n', '<leader>dm', vim.diagnostic.open_float, 'Open floating diagnostic message')
+map('n', '<leader>dl', vim.diagnostic.setloclist, 'Open diagnostics list')
+
+-- DAP (Debug Adapter Protocol) keymaps
+map('n', '<leader>db', '<cmd> DapToggleBreakpoint <CR>', 'Add breakpoint at line')
+map('n', '<leader>dr', '<cmd> DapContinue <CR>', 'Start or continue the debugger')

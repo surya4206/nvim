@@ -16,14 +16,16 @@ return {
         'eslint_d', -- ts/js linter
         'shfmt', -- Shell formatter
         'checkmake', -- linter for Makefiles
+        'clang_format',
         -- 'stylua', -- lua formatter; Already installed via Mason
-        -- 'ruff', -- Python linter and formatter; Already installed via Mason
+        'ruff', -- Python linter and formatter; Already installed via Mason
       },
       automatic_installation = true,
     }
 
     local sources = {
       diagnostics.checkmake,
+      null_ls.builtins.formatting.clang_format,
       formatting.prettier.with { filetypes = { 'html', 'json', 'yaml', 'markdown' } },
       formatting.stylua,
       formatting.shfmt.with { args = { '-i', '4' } },
