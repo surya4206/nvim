@@ -4,57 +4,13 @@ return {
   lazy = false,
   priority = 1000,
   config = function()
-    local catppuccin = require 'catppuccin'
-
-    -- Initial state for transparency
-    local bg_transparent = true
-
-    catppuccin.setup {
-      flavour = 'mocha', -- latte, frappe, macchiato, mocha
-      transparent_background = bg_transparent,
-      show_end_of_buffer = false, -- similar to nord_borders = false
-      term_colors = true,
-      styles = {
-        comments = {}, -- No italics
-        conditionals = {},
-        loops = {},
-        functions = {},
-        keywords = {},
-        strings = {},
-        variables = {},
-        numbers = {},
-        booleans = {},
-        properties = {},
-        types = {},
-        operators = {},
-      },
-      integrations = {
-        cmp = true,
-        gitsigns = true,
-        nvimtree = true,
-        treesitter = true,
-        notify = false,
-        mini = {
-          enabled = true,
-          indentscope_color = '',
-        },
-      },
+    require('catppuccin').setup {
+      flavour = 'macchiato', -- or latte, macchiato, mocha
+      --transparent_background = true,
+      -- Customize as needed
     }
-
-    -- Load the colorscheme
-    vim.cmd.colorscheme 'catppuccin-mocha'
-
-    -- Toggle background transparency function
-    local toggle_transparency = function()
-      bg_transparent = not bg_transparent
-      catppuccin.setup { transparent_background = bg_transparent }
-      vim.cmd.colorscheme 'catppuccin-mocha'
-    end
-
-    vim.keymap.set('n', '<leader>bg', toggle_transparency, {
-      noremap = true,
-      silent = true,
-      desc = 'Toggle Background Transparency',
-    })
+    vim.cmd.colorscheme 'catppuccin'
+    vim.api.nvim_set_hl(0, 'LineNrAbove', { fg = 'white' })
+    vim.api.nvim_set_hl(0, 'LineNrBelow', { fg = 'white' })
   end,
 }

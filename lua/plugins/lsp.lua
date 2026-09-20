@@ -14,6 +14,8 @@ return {
     -- - The `ensure_installed` list works with mason-lspconfig to resolve LSP names like "lua_ls".
     'WhoIsSethDaniel/mason-tool-installer.nvim',
 
+    'lukas-reineke/cmp-under-comparator',
+
     -- Useful status updates for LSP.
     {
       'j-hui/fidget.nvim',
@@ -131,19 +133,20 @@ return {
     -- - settings (table): Override the default settings passed when initializing the server.
     local servers = {
       ts_ls = {},
+      eslint_lsp = {},
       ruff = {},
       pylsp = {
         settings = {
           pylsp = {
             plugins = {
-              pyflakes = { enabled = false },
+              pyflakes = { enabled = true },
               pycodestyle = { enabled = false },
               autopep8 = { enabled = false },
               yapf = { enabled = false },
               mccabe = { enabled = false },
               pylsp_mypy = { enabled = false },
               pylsp_black = { enabled = true },
-              pylsp_isort = { enabled = false },
+              pylsp_isort = { enabled = true },
             },
           },
         },
@@ -165,7 +168,7 @@ return {
           '--header-insertion=iwyu',
           '--completion-style=detailed',
           '--function-arg-placeholders',
-          '--fallback-style=llvm',
+          '--fallback-style=WebKit',
         },
       },
       codelldb = {},

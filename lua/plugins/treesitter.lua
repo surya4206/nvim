@@ -55,12 +55,12 @@ return { -- Highlight, edit, and navigate code
         end
 
         -- Configure Treesitter-based indentation
-        if opts.indent.enable then
-          local indent_disabled = vim.tbl_contains(opts.indent.disable or {}, ft)
-          if not indent_disabled then
-            vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-          end
-        end
+        --if opts.indent.enable then
+        --local indent_disabled = vim.tbl_contains(opts.indent.disable or {}, ft)
+        --if not indent_disabled then
+        --vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        --end
+        --end
       end,
     })
   end,

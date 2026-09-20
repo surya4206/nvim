@@ -4,6 +4,13 @@
 -- https://github.com/NvChad/NvChad/issues/1907
 vim.hl.priorities.semantic_tokens = 95 -- Or any number lower than 100, treesitter's priority level
 
+-- 2. Set Diagnostic Highlights (Proper way to get transparent bg)
+-- This ensures the background stays clear even if the theme tries to change it
+vim.api.nvim_set_hl(0, 'DiagnosticVirtualTextError', { bg = 'NONE', fg = '#db4b4b' })
+vim.api.nvim_set_hl(0, 'DiagnosticVirtualTextWarn', { bg = 'NONE', fg = '#e0af68' })
+vim.api.nvim_set_hl(0, 'DiagnosticVirtualTextInfo', { bg = 'NONE', fg = '#0db9d7' })
+vim.api.nvim_set_hl(0, 'DiagnosticVirtualTextHint', { bg = 'NONE', fg = '#10b981' })
+
 -- Appearance of diagnostics
 vim.diagnostic.config {
   virtual_text = {

@@ -45,10 +45,23 @@ return {
 
     -- [[ Configure Telescope ]]
     -- See `:help telescope` and `:help telescope.setup()`
+
+    vim.api.nvim_set_hl(0, 'TelescopeResultsTitle', { fg = '#000000', bg = '#9ece6a', bold = true })
+    vim.api.nvim_set_hl(0, 'TelescopePreviewTitle', { fg = '#000000', bg = '#bb9af7', bold = true })
+    vim.api.nvim_set_hl(0, 'TelescopePromptTitle', { fg = '#000000', bg = '#7aa2f7', bold = true })
+    vim.api.nvim_set_hl(0, 'TelescopeNormal', { bg = 'none' })
+    vim.api.nvim_set_hl(0, 'TelescopePromptNormal', { bg = 'none' })
+    vim.api.nvim_set_hl(0, 'TelescopePromptBorder', { bg = 'none' })
+    vim.api.nvim_set_hl(0, 'TelescopeResultsNormal', { bg = 'none' })
+    vim.api.nvim_set_hl(0, 'TelescopeResultsBorder', { bg = 'none' })
+    vim.api.nvim_set_hl(0, 'TelescopePreviewNormal', { bg = 'none' })
+    vim.api.nvim_set_hl(0, 'TelescopePreviewBorder', { bg = 'none' })
+    vim.api.nvim_set_hl(0, 'TelescopeBorder', { bg = 'none' })
     require('telescope').setup {
       -- You can put your default mappings / updates / etc. in here
       --  All the info you're looking for is in `:help telescope.setup()`
       defaults = {
+        borderchars = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' }, -- Eight empty spaces for all border edges
         mappings = {
           i = {
             ['<C-k>'] = require('telescope.actions').move_selection_previous, -- move to prev result
@@ -97,7 +110,7 @@ return {
     vim.keymap.set('n', '<leader>/', function()
       -- You can pass additional configuration to Telescope to change the theme, layout, etc.
       builtin.current_buffer_fuzzy_find(require('telescope.themes').get_dropdown {
-        winblend = 10,
+        winblend = 0,
         previewer = false,
       })
     end, { desc = '[/] Fuzzily search in current buffer' })
