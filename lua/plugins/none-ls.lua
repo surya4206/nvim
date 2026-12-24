@@ -25,7 +25,7 @@ return {
 
     local sources = {
       diagnostics.checkmake,
-      null_ls.builtins.formatting.clang_format,
+      formatting.clang_format,
       formatting.prettier.with { filetypes = { 'html', 'json', 'yaml', 'markdown' } },
       formatting.stylua,
       formatting.shfmt.with { args = { '-i', '4' } },

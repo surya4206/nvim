@@ -6,7 +6,7 @@ return {
   config = function()
     require('catppuccin').setup {
       flavour = 'macchiato', -- or latte, macchiato, mocha
-      --transparent_background = true,
+      transparent_background = true,
       -- Customize as needed
     }
     vim.cmd.colorscheme 'catppuccin'
